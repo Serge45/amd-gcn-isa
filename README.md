@@ -22,6 +22,12 @@ VS Code language support for AMD GPU assembly files (`.s`, `.S`, `.gcn`), driven
   - **SGPR/VGPR/AGPR Aliases**: Jump from any alias identifier (including inside register ranges like `s[base:base+3]`, `v[my_vreg]`, `a[acc_reg]`) to its definition via `.set`, `.equ`, `.equiv`, `=`, or `#define`. Handles redefinitions by preferring the nearest preceding definition.
 - **Debugger Breakpoints**:
   - Enables setting breakpoints directly in the editor gutter on `.s`, `.S`, and `.gcn` assembly source files (for use with AMDGPU debuggers such as `rocgdb` when assembled with DWARF `-g`).
+- **AMDGPU Memory Inspector (`cppdbg` + `rocgdb`)**:
+  - Adds an **AMDGPU Memory Inspector** panel in the **Run and Debug** sidebar that auto-refreshes on `stopped` events when visible.
+  - **LDS Viewer**: Inspects `local#<offset>` memory in a 2D stride grid with Step Diff highlighting.
+  - **Vector Memory Viewer**: Supports both **Uniform** global memory inspection and **Per-Lane** inspection across active/inactive wavefront lanes (using `$exec` and single-shot `rocgdb` Python queries), expanding register pairs (`s[0:1]`, `v[2:3]`) and `.s` aliases.
+  - **SRD Decoder**: Decodes 4×SGPR buffer resource descriptors (base address, stride, num records, formats) with one-click navigation into Vector Memory.
+  - **Extensible Formats**: `hex32`/`uint32`/`int32`/`fp32`, `hex16`/`uint16`/`int16`/`fp16`/`bf16`, `hex8`/`uint8`/`int8`, `fp8_e4m3`/`fp8_e4m3fnuz`, `bf8_e5m2`/`bf8_e5m2fnuz`, `fp6_e2m3`/`fp6_e3m2`, `fp4_e2m1`, and `int4`.
 
 ## Development
 
